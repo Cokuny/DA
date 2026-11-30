@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="application-name" content="Drive Album" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Drive Album" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Drive Album (V1.7.5)</title>
+  <title>Drive Album (V1.7.6)</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -1084,7 +1087,7 @@
         <img src="./icon-192.png" class="brand-icon" alt="Drive Album" />
         <div class="brand-text-wrap">
           <span class="app-title">Drive Album</span>
-          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.7.5</span>
+          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.7.6</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1150,7 +1153,7 @@
       <div class="login-card">
         <img src="./icon-512.png" class="login-app-icon" alt="Drive Album" />
         <h1>Drive Album</h1>
-        <div class="login-version-tag">Version 1.7.5</div>
+        <div class="login-version-tag">Version 1.7.6</div>
         <p>구글 드라이브에 정리된 사진과 동영상을<br>촬영 날짜 기준 월별 타임라인으로 열람합니다.<br>아래 버튼을 누르면 Google 로그인 창이 열립니다.</p>
         <button id="btnMainLogin" class="primary btn-google-login">Google 계정으로 로그인</button>
         <div class="login-sub-action">
@@ -1190,7 +1193,7 @@
   </main>
 
   <footer>
-    Drive Album · <span id="footerVersionLink">V1.7.5 업데이트 내역</span>
+    Drive Album · <span id="footerVersionLink">V1.7.6 업데이트 내역</span>
   </footer>
 
   <!-- 오른쪽 아래 맨 위로 이동 소형 반투명 원형 버튼 -->
@@ -1247,23 +1250,18 @@
   <!-- 버전 정보 모달 -->
   <div id="versionModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Drive Album · V1.7.5</h3>
+      <h3>Drive Album · V1.7.6</h3>
       <p class="modal-desc">Google Drive 폴더 기반 사진·동영상 갤러리 WebAPK 앱입니다.</p>
       <div class="changelog-list">
         <div class="changelog-item">
-          <h4>V1.7.5 (현재 버전)</h4>
+          <h4>V1.7.6 (현재 버전)</h4>
           <ul>
-            <li><b>맨 위로 버튼 경량화:</b> 우측 하단 원형 버튼 크기를 <code>40×40px</code>로 줄이고 반투명 스타일을 적용해 사진 가림 최소화</li>
+            <li><b>구버전 서비스 워커 캐시 자동 갱신:</b> 구버전 캐시로 인해 업데이트가 반영되지 않는 현상을 방지하도록 캐시 자동 정리 로직 추가</li>
+            <li>우측 하단 소형 반투명 원형 맨 위로 버튼 적용</li>
           </ul>
         </div>
         <div class="changelog-item">
-          <h4>V1.7.3 ~ V1.7.4</h4>
-          <ul>
-            <li>갤러리 화면에서 스크롤 감지 오류 없이 맨 위로 이동 버튼이 안정적으로 표시되도록 개선</li>
-          </ul>
-        </div>
-        <div class="changelog-item">
-          <h4>V1.7.1 ~ V1.7.2</h4>
+          <h4>V1.7.1 ~ V1.7.5</h4>
           <ul>
             <li>뒤로가기 단계별 네비게이션 및 최상위 화면 앱 종료 확인창(<b>앱을 종료할까요?</b>) 추가</li>
             <li>썸네일 로딩 실패 시 기본 해상도로 자동 재시도하는 Fallback 적용</li>
@@ -1273,12 +1271,6 @@
           <h4>V1.7.0</h4>
           <ul>
             <li>동영상 조회 및 앱 내 스트리밍 재생 지원 (재생 아이콘 및 재생 시간 배지 표시)</li>
-          </ul>
-        </div>
-        <div class="changelog-item">
-          <h4>V1.6.0 ~ V1.6.2</h4>
-          <ul>
-            <li>실제 촬영 시점(EXIF 원본 촬영일 → 파일명 패턴) 우선 정렬, 월별 그룹 묶음 및 아이콘 기반 정렬 메뉴 적용</li>
           </ul>
         </div>
       </div>
@@ -1333,13 +1325,34 @@
   </div>
 
   <script>
+    const APP_VERSION = "V1.7.6";
+
+    // 구버전 캐시로 인한 미반영 방지: 버전이 다르면 기존 Cache Storage 및 SW 즉시 갱신
+    (async function ensureFreshVersion() {
+      try {
+        const lastVer = localStorage.getItem("gd_album_app_ver");
+        if (lastVer !== APP_VERSION) {
+          localStorage.setItem("gd_album_app_ver", APP_VERSION);
+          if ("caches" in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+          }
+          if ("serviceWorker" in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) {
+              await r.update().catch(() => {});
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.7.6").catch(() => {});
       });
     }
 
-    const APP_VERSION = "V1.7.5";
     const DEFAULT_CLIENT_ID = "126554316010-1v3tt4ff6pjchimdlfschr7rs6or48tg.apps.googleusercontent.com";
     const SCOPES = "https://www.googleapis.com/auth/drive.readonly";
 
