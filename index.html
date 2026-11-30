@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Drive Album" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Drive Album (V1.7.1)</title>
+  <title>Drive Album (V1.7.2)</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -671,6 +671,43 @@
       margin-top: 2px;
     }
 
+    /* 맨 위로 올라가는 플로팅 원형 버튼 */
+    .scroll-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      background-color: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #f8fafc;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+      z-index: 45;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.92);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.15s ease;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .scroll-top-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .scroll-top-btn:active {
+      transform: scale(0.94);
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -1042,7 +1079,7 @@
         <img src="./icon-192.png" class="brand-icon" alt="Drive Album" />
         <div class="brand-text-wrap">
           <span class="app-title">Drive Album</span>
-          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.7.1</span>
+          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.7.2</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1108,7 +1145,7 @@
       <div class="login-card">
         <img src="./icon-512.png" class="login-app-icon" alt="Drive Album" />
         <h1>Drive Album</h1>
-        <div class="login-version-tag">Version 1.7.1</div>
+        <div class="login-version-tag">Version 1.7.2</div>
         <p>구글 드라이브에 정리된 사진과 동영상을<br>촬영 날짜 기준 월별 타임라인으로 열람합니다.<br>아래 버튼을 누르면 Google 로그인 창이 열립니다.</p>
         <button id="btnMainLogin" class="primary btn-google-login">Google 계정으로 로그인</button>
         <div class="login-sub-action">
@@ -1148,8 +1185,15 @@
   </main>
 
   <footer>
-    Drive Album · <span id="footerVersionLink">V1.7.1 업데이트 내역</span>
+    Drive Album · <span id="footerVersionLink">V1.7.2 업데이트 내역</span>
   </footer>
+
+  <!-- 오른쪽 아래 맨 위로 이동 플로팅 원형 버튼 -->
+  <button type="button" id="btnScrollTop" class="scroll-top-btn" title="맨 위로 이동" aria-label="맨 위로 이동">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <!-- 앱 종료 확인 모달 -->
   <div id="exitConfirmModal" class="modal-backdrop">
@@ -1198,14 +1242,20 @@
   <!-- 버전 정보 모달 -->
   <div id="versionModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Drive Album · V1.7.1</h3>
+      <h3>Drive Album · V1.7.2</h3>
       <p class="modal-desc">Google Drive 폴더 기반 사진·동영상 갤러리 WebAPK 앱입니다.</p>
       <div class="changelog-list">
         <div class="changelog-item">
-          <h4>V1.7.1 (현재 버전)</h4>
+          <h4>V1.7.2 (현재 버전)</h4>
           <ul>
-            <li><b>뒤로가기 단계별 네비게이션 & 앱 종료 확인창:</b> 모달/뷰어 닫기 → 상위 폴더 복귀 → 최상위 화면에서는 <b>앱을 종료할까요?</b> 확인창 표시</li>
-            <li><b>썸네일 자동 복구(Fallback):</b> 고해상도 썸네일 로딩 실패 시 기본 해상도로 자동 재시도하여 이미지 깨짐 방지</li>
+            <li><b>맨 위로 이동 버튼 추가:</b> 화면을 아래로 스크롤할 때 우측 하단에 원형 <b>맨 위로</b> 버튼이 나타나며, 클릭 시 상단으로 부드럽게 스크롤</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <h4>V1.7.1</h4>
+          <ul>
+            <li>뒤로가기 단계별 네비게이션 및 최상위 화면 앱 종료 확인창(<b>앱을 종료할까요?</b>) 추가</li>
+            <li>썸네일 로딩 실패 시 기본 해상도로 자동 재시도하는 Fallback 적용</li>
           </ul>
         </div>
         <div class="changelog-item">
@@ -1218,12 +1268,6 @@
           <h4>V1.6.0 ~ V1.6.2</h4>
           <ul>
             <li>실제 촬영 시점(EXIF 원본 촬영일 → 파일명 패턴) 우선 정렬, 월별 그룹 묶음 및 아이콘 기반 정렬 메뉴 적용</li>
-          </ul>
-        </div>
-        <div class="changelog-item">
-          <h4>V1.5.1</h4>
-          <ul>
-            <li>정적 <code>manifest.json</code>, 서비스 워커(<code>sw.js</code>), 실제 PNG 아이콘 연결로 Android Chrome 정식 앱 설치 지원</li>
           </ul>
         </div>
       </div>
@@ -1284,7 +1328,7 @@
       });
     }
 
-    const APP_VERSION = "V1.7.1";
+    const APP_VERSION = "V1.7.2";
     const DEFAULT_CLIENT_ID = "126554316010-1v3tt4ff6pjchimdlfschr7rs6or48tg.apps.googleusercontent.com";
     const SCOPES = "https://www.googleapis.com/auth/drive.readonly";
 
@@ -1327,6 +1371,7 @@
       monthJumpBar: document.getElementById("monthJumpBar"),
       photoContainer: document.getElementById("photoContainer"),
       emptyFolderMsg: document.getElementById("emptyFolderMsg"),
+      btnScrollTop: document.getElementById("btnScrollTop"),
       btnMainLogin: document.getElementById("btnMainLogin"),
       btnLogout: document.getElementById("btnLogout"),
       btnRefresh: document.getElementById("btnRefresh"),
@@ -1362,6 +1407,23 @@
       lbPrev: document.getElementById("lbPrev"),
       lbNext: document.getElementById("lbNext"),
       lbClose: document.getElementById("lbClose")
+    };
+
+    // 스크롤 위치에 따라 우측 하단 맨 위로 버튼 노출/숨김
+    function updateScrollTopButton() {
+      const isGalleryVisible = !el.galleryView.classList.contains("hidden");
+      const isLightboxOpen = el.lightbox.classList.contains("open");
+      if (isGalleryVisible && !isLightboxOpen && window.scrollY > 260) {
+        el.btnScrollTop.classList.add("visible");
+      } else {
+        el.btnScrollTop.classList.remove("visible");
+      }
+    }
+
+    window.addEventListener("scroll", updateScrollTopButton, { passive: true });
+
+    el.btnScrollTop.onclick = () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     function pushHistoryGuard() {
@@ -1613,6 +1675,7 @@
       el.loadingView.classList.add("hidden");
       el.folderSelectModal.classList.remove("open");
       el.loginView.classList.remove("hidden");
+      updateScrollTopButton();
     }
 
     function onLoginSuccess() {
@@ -1816,6 +1879,7 @@
       el.galleryView.classList.add("hidden");
       el.loadingView.classList.remove("hidden");
       el.loadingText.textContent = "구글 드라이브 폴더와 사진·동영상을 불러오는 중...";
+      updateScrollTopButton();
       renderBreadcrumb();
 
       try {
@@ -1861,6 +1925,7 @@
       } finally {
         el.loadingView.classList.add("hidden");
         el.galleryView.classList.remove("hidden");
+        updateScrollTopButton();
       }
     }
 
@@ -2125,12 +2190,14 @@
       currentMediaIndex = index;
       updateLightbox();
       el.lightbox.classList.add("open");
+      updateScrollTopButton();
     }
 
     function closeLightbox() {
       el.lightbox.classList.remove("open");
       el.lbImage.src = "";
       releaseActiveVideo();
+      updateScrollTopButton();
     }
 
     async function loadVideoStream(item) {
