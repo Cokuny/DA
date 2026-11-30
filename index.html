@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Drive Album" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Drive Album (V1.7.6)</title>
+  <title>Drive Album (V1.7.7)</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -41,9 +41,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       min-height: 100%;
-      overflow-x: hidden;
     }
 
     body {
@@ -679,26 +678,24 @@
       margin-top: 2px;
     }
 
-    /* 오른쪽 아래 맨 위로 올라가는 반투명 소형 동그란 버튼 */
+    /* 모바일·PC 호환 반투명 소형 원형 위로가기 버튼 (backdrop-filter 제거로 모바일 합성 누락 방지) */
     .scroll-top-btn {
       position: fixed;
       right: 16px;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      bottom: 20px;
       width: 40px;
       height: 40px;
       padding: 0;
       border-radius: 50%;
-      background-color: rgba(30, 41, 59, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(248, 250, 252, 0.22);
-      color: rgba(248, 250, 252, 0.88);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
-      z-index: 90;
+      background-color: rgba(30, 41, 59, 0.82);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #f8fafc;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      z-index: 999;
       display: none;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
     .scroll-top-btn.visible {
@@ -706,14 +703,12 @@
     }
 
     .scroll-top-btn:hover {
-      background-color: rgba(59, 130, 246, 0.82);
-      border-color: rgba(147, 197, 253, 0.6);
+      background-color: rgba(59, 130, 246, 0.9);
       color: #ffffff;
     }
 
     .scroll-top-btn:active {
       transform: scale(0.92);
-      background-color: rgba(59, 130, 246, 0.9);
     }
 
     /* Modal */
@@ -1087,7 +1082,7 @@
         <img src="./icon-192.png" class="brand-icon" alt="Drive Album" />
         <div class="brand-text-wrap">
           <span class="app-title">Drive Album</span>
-          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.7.6</span>
+          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.7.7</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1153,7 +1148,7 @@
       <div class="login-card">
         <img src="./icon-512.png" class="login-app-icon" alt="Drive Album" />
         <h1>Drive Album</h1>
-        <div class="login-version-tag">Version 1.7.6</div>
+        <div class="login-version-tag">Version 1.7.7</div>
         <p>구글 드라이브에 정리된 사진과 동영상을<br>촬영 날짜 기준 월별 타임라인으로 열람합니다.<br>아래 버튼을 누르면 Google 로그인 창이 열립니다.</p>
         <button id="btnMainLogin" class="primary btn-google-login">Google 계정으로 로그인</button>
         <div class="login-sub-action">
@@ -1193,7 +1188,7 @@
   </main>
 
   <footer>
-    Drive Album · <span id="footerVersionLink">V1.7.6 업데이트 내역</span>
+    Drive Album · <span id="footerVersionLink">V1.7.7 업데이트 내역</span>
   </footer>
 
   <!-- 오른쪽 아래 맨 위로 이동 소형 반투명 원형 버튼 -->
@@ -1250,27 +1245,20 @@
   <!-- 버전 정보 모달 -->
   <div id="versionModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Drive Album · V1.7.6</h3>
+      <h3>Drive Album · V1.7.7</h3>
       <p class="modal-desc">Google Drive 폴더 기반 사진·동영상 갤러리 WebAPK 앱입니다.</p>
       <div class="changelog-list">
         <div class="changelog-item">
-          <h4>V1.7.6 (현재 버전)</h4>
+          <h4>V1.7.7 (현재 버전)</h4>
           <ul>
-            <li><b>구버전 서비스 워커 캐시 자동 갱신:</b> 구버전 캐시로 인해 업데이트가 반영되지 않는 현상을 방지하도록 캐시 자동 정리 로직 추가</li>
-            <li>우측 하단 소형 반투명 원형 맨 위로 버튼 적용</li>
+            <li><b>모바일 버튼 표시 안정화:</b> 모바일 WebAPK에서 고정 버튼 합성이 누락되지 않도록 <code>backdrop-filter</code> 제거 및 <code>z-index: 999</code> 적용</li>
+            <li>구버전 캐시 자동 정리 및 소형 반투명 원형(<code>40×40px</code>) 맨 위로 버튼 유지</li>
           </ul>
         </div>
         <div class="changelog-item">
-          <h4>V1.7.1 ~ V1.7.5</h4>
+          <h4>V1.7.1 ~ V1.7.6</h4>
           <ul>
-            <li>뒤로가기 단계별 네비게이션 및 최상위 화면 앱 종료 확인창(<b>앱을 종료할까요?</b>) 추가</li>
-            <li>썸네일 로딩 실패 시 기본 해상도로 자동 재시도하는 Fallback 적용</li>
-          </ul>
-        </div>
-        <div class="changelog-item">
-          <h4>V1.7.0</h4>
-          <ul>
-            <li>동영상 조회 및 앱 내 스트리밍 재생 지원 (재생 아이콘 및 재생 시간 배지 표시)</li>
+            <li>뒤로가기 단계별 네비게이션, 앱 종료 확인창, 동영상 스트리밍 재생 및 실제 촬영일 기준 월별 그룹 묶음 지원</li>
           </ul>
         </div>
       </div>
@@ -1325,9 +1313,8 @@
   </div>
 
   <script>
-    const APP_VERSION = "V1.7.6";
+    const APP_VERSION = "V1.7.7";
 
-    // 구버전 캐시로 인한 미반영 방지: 버전이 다르면 기존 Cache Storage 및 SW 즉시 갱신
     (async function ensureFreshVersion() {
       try {
         const lastVer = localStorage.getItem("gd_album_app_ver");
@@ -1349,7 +1336,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.7.6").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.7.7").catch(() => {});
       });
     }
 
