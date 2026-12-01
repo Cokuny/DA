@@ -6,13 +6,13 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" id="metaThemeColor" content="#0f172a" />
   <meta name="application-name" content="Drive Album" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Drive Album" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Drive Album (V1.8.0)</title>
+  <title>Drive Album (V1.8.1)</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -26,12 +26,41 @@
       --bg-secondary: #1e293b;
       --bg-card: #1e293b;
       --bg-hover: #334155;
+      --bg-header: #0f172a;
+      --bg-month-header: rgba(30, 41, 59, 0.75);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --border: #334155;
       --danger: #ef4444;
+      --badge-bg: rgba(59, 130, 246, 0.16);
+      --badge-text: #93c5fd;
+      --badge-border: rgba(59, 130, 246, 0.35);
+      --scroll-btn-bg: rgba(30, 41, 59, 0.82);
+      --scroll-btn-border: rgba(147, 197, 253, 0.45);
+      --scroll-btn-text: #f8fafc;
+    }
+
+    html.light-mode {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #e2e8f0;
+      --bg-header: #ffffff;
+      --bg-month-header: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --badge-bg: rgba(37, 99, 235, 0.1);
+      --badge-text: #1d4ed8;
+      --badge-border: rgba(37, 99, 235, 0.3);
+      --scroll-btn-bg: rgba(255, 255, 255, 0.88);
+      --scroll-btn-border: rgba(37, 99, 235, 0.45);
+      --scroll-btn-text: #0f172a;
     }
 
     * {
@@ -52,10 +81,11 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     header {
-      background-color: #0f172a;
+      background-color: var(--bg-header);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       position: sticky;
@@ -84,7 +114,7 @@
       height: 34px;
       border-radius: 8px;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
     }
 
     .brand-text-wrap {
@@ -110,9 +140,9 @@
       font-weight: 600;
       padding: 1px 7px;
       border-radius: 999px;
-      background-color: rgba(59, 130, 246, 0.16);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
       cursor: pointer;
       letter-spacing: 0.02em;
       line-height: 1.3;
@@ -120,7 +150,7 @@
     }
 
     .version-badge:hover {
-      background-color: rgba(59, 130, 246, 0.3);
+      background-color: var(--accent);
       color: #fff;
     }
 
@@ -169,8 +199,8 @@
     }
 
     button.danger {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
     button.danger:hover {
@@ -186,7 +216,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      border-bottom: 1px solid var(--border);
     }
 
     .breadcrumb {
@@ -231,7 +261,7 @@
     .sort-icon-btn.active-menu {
       border-color: var(--accent);
       background-color: var(--bg-hover);
-      color: #93c5fd;
+      color: var(--accent);
     }
 
     .sort-menu {
@@ -243,7 +273,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 6px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
       z-index: 50;
       display: none;
       flex-direction: column;
@@ -259,7 +289,7 @@
       font-weight: 600;
       color: var(--text-secondary);
       padding: 4px 10px 6px;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      border-bottom: 1px solid var(--border);
       margin-bottom: 2px;
     }
 
@@ -284,8 +314,8 @@
     }
 
     .sort-option-item.selected {
-      background-color: rgba(59, 130, 246, 0.18);
-      color: #93c5fd;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
       font-weight: 600;
     }
 
@@ -325,7 +355,7 @@
       background-color: var(--bg-secondary);
       border: 1px solid var(--border);
       border-radius: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
     }
 
     .login-app-icon {
@@ -333,7 +363,7 @@
       height: 76px;
       margin: 0 auto 18px;
       border-radius: 18px;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
       display: block;
     }
 
@@ -346,8 +376,8 @@
     .login-version-tag {
       display: inline-block;
       font-size: 0.75rem;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.14);
+      color: var(--badge-text);
+      background: var(--badge-bg);
       padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 14px;
@@ -447,7 +477,7 @@
     }
 
     .folder-icon {
-      color: #60a5fa;
+      color: var(--accent);
       flex-shrink: 0;
     }
 
@@ -509,7 +539,7 @@
       justify-content: space-between;
       padding: 8px 12px;
       margin-bottom: 12px;
-      background-color: rgba(30, 41, 59, 0.75);
+      background-color: var(--bg-month-header);
       border-left: 4px solid var(--accent);
       border-radius: 6px;
       cursor: pointer;
@@ -547,8 +577,8 @@
     .month-count-badge {
       font-size: 0.78rem;
       font-weight: 600;
-      color: #93c5fd;
-      background-color: rgba(59, 130, 246, 0.15);
+      color: var(--badge-text);
+      background-color: var(--badge-bg);
       padding: 2px 9px;
       border-radius: 999px;
     }
@@ -593,7 +623,6 @@
       top: 8px;
       right: 8px;
       background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(4px);
       color: #f8fafc;
       font-size: 0.72rem;
       font-weight: 600;
@@ -641,7 +670,7 @@
       justify-content: center;
       gap: 8px;
       color: var(--text-secondary);
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      background: var(--bg-secondary);
       padding: 12px;
       text-align: center;
     }
@@ -677,18 +706,19 @@
       margin-top: 2px;
     }
 
-    /* 선명한 진한 파란색 원형 맨 위로 버튼 */
+    /* 이전 버전(V1.7.7) 반투명 소형 원형 위로가기 버튼 (모바일 고정 레이어 호환을 위해 transform 제거) */
     .scroll-top-btn {
       position: fixed;
       right: 16px;
-      bottom: 24px;
-      width: 44px;
-      height: 44px;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      width: 40px;
+      height: 40px;
+      padding: 0;
       border-radius: 50%;
-      background-color: #2563eb;
-      border: 2px solid #dbeafe;
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      background-color: var(--scroll-btn-bg);
+      border: 1px solid var(--scroll-btn-border);
+      color: var(--scroll-btn-text);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       z-index: 9999;
       display: none;
       align-items: center;
@@ -701,17 +731,51 @@
       display: flex;
     }
 
+    .scroll-top-btn:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
     .scroll-top-btn:active {
-      background-color: #1d4ed8;
-      transform: scale(0.92);
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    /* 테마 전환 토글 버튼 그룹 */
+    .theme-selector-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .theme-option-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .theme-option-btn.active {
+      border-color: var(--accent);
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 15, 0.82);
-      backdrop-filter: blur(4px);
+      background: rgba(5, 8, 15, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -730,7 +794,7 @@
       width: 100%;
       max-width: 540px;
       padding: 22px;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
     }
 
     .modal.confirm-modal {
@@ -821,9 +885,9 @@
     }
 
     .quick-folder-item.selected {
-      background-color: rgba(59, 130, 246, 0.18);
+      background-color: var(--badge-bg);
       border-color: var(--accent);
-      color: #fff;
+      color: var(--text-primary);
       font-weight: 600;
     }
 
@@ -852,13 +916,13 @@
     }
 
     .btn-enter-subfolder:hover {
-      color: #fff;
+      color: var(--text-primary);
       border-color: var(--accent);
       background-color: var(--bg-hover);
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
@@ -866,6 +930,7 @@
       font-size: 0.82rem;
       color: var(--text-secondary);
       margin-bottom: 6px;
+      font-weight: 600;
     }
 
     .form-group input {
@@ -920,7 +985,7 @@
     }
 
     .changelog-item h4 {
-      color: #93c5fd;
+      color: var(--accent);
       font-size: 0.9rem;
       margin-bottom: 4px;
     }
@@ -936,7 +1001,7 @@
       padding: 16px;
       font-size: 0.76rem;
       color: var(--text-secondary);
-      border-top: 1px solid rgba(51, 65, 85, 0.4);
+      border-top: 1px solid var(--border);
     }
 
     footer span {
@@ -977,6 +1042,7 @@
     .lb-title {
       font-size: 0.95rem;
       font-weight: 600;
+      color: #f8fafc;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -984,7 +1050,7 @@
 
     .lb-counter {
       font-size: 0.78rem;
-      color: var(--text-secondary);
+      color: #94a3b8;
     }
 
     .lb-body {
@@ -1038,7 +1104,7 @@
       border-radius: 8px;
       gap: 10px;
       font-size: 0.88rem;
-      color: var(--text-primary);
+      color: #f8fafc;
       z-index: 5;
     }
 
@@ -1077,7 +1143,7 @@
         <img src="./icon-192.png" class="brand-icon" alt="Drive Album" />
         <div class="brand-text-wrap">
           <span class="app-title">Drive Album</span>
-          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.8.0</span>
+          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.8.1</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1093,7 +1159,7 @@
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
           </svg>
         </button>
-        <button id="btnClientSettings" class="icon-btn" title="API 설정" aria-label="API 설정">
+        <button id="btnClientSettings" class="icon-btn" title="설정" aria-label="설정">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -1143,7 +1209,7 @@
       <div class="login-card">
         <img src="./icon-512.png" class="login-app-icon" alt="Drive Album" />
         <h1>Drive Album</h1>
-        <div class="login-version-tag">Version 1.8.0</div>
+        <div class="login-version-tag">Version 1.8.1</div>
         <p>구글 드라이브에 정리된 사진과 동영상을<br>촬영 날짜 기준 월별 타임라인으로 열람합니다.<br>아래 버튼을 누르면 Google 로그인 창이 열립니다.</p>
         <button id="btnMainLogin" class="primary btn-google-login">Google 계정으로 로그인</button>
         <div class="login-sub-action">
@@ -1183,15 +1249,15 @@
   </main>
 
   <footer>
-    Drive Album · <span id="footerVersionLink">V1.8.0 업데이트 내역</span>
+    Drive Album · <span id="footerVersionLink">V1.8.1 업데이트 내역</span>
   </footer>
 
-  <!-- 진한 파란색 원형 맨 위로 버튼 -->
-  <div id="btnScrollTop" class="scroll-top-btn" role="button" tabindex="0" title="맨 위로 이동" aria-label="맨 위로 이동">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 이전 버전(V1.7.7) 반투명 소형 원형 위로가기 버튼 (transform 제거로 모바일 표시 안정화) -->
+  <button type="button" id="btnScrollTop" class="scroll-top-btn" title="맨 위로 이동" aria-label="맨 위로 이동">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
-  </div>
+  </button>
 
   <!-- 앱 종료 확인 모달 -->
   <div id="exitConfirmModal" class="modal-backdrop">
@@ -1240,13 +1306,20 @@
   <!-- 버전 정보 모달 -->
   <div id="versionModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Drive Album · V1.8.0</h3>
+      <h3>Drive Album · V1.8.1</h3>
       <p class="modal-desc">Google Drive 폴더 기반 사진·동영상 갤러리 WebAPK 앱입니다.</p>
       <div class="changelog-list">
         <div class="changelog-item">
-          <h4>V1.8.0 (현재 버전)</h4>
+          <h4>V1.8.1 (현재 버전)</h4>
           <ul>
-            <li>진한 파란색(<code>#2563eb</code>) 원형 위로가기 버튼 적용</li>
+            <li><b>라이트/다크 모드 전환 기능 추가:</b> 상단 설정(<code>⚙</code>) 메뉴에서 화면 테마(다크 모드 / 라이트 모드) 변경 및 저장 지원</li>
+            <li><b>모바일 위로가기 버튼 수정:</b> 모바일 브라우저에서 고정 버튼이 가려지던 <code>transform</code> 속성을 제거하고 이전 버전의 반투명 소형 원형 버튼으로 복원</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <h4>V1.7.1 ~ V1.8.0</h4>
+          <ul>
+            <li>뒤로가기 단계별 네비게이션, 앱 종료 확인창, 동영상 스트리밍 재생 및 월별 그룹 묶음 지원</li>
           </ul>
         </div>
       </div>
@@ -1256,15 +1329,26 @@
     </div>
   </div>
 
-  <!-- OAuth Client ID 설정 모달 -->
+  <!-- 설정 모달 (화면 테마 & OAuth Client ID) -->
   <div id="clientModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Google OAuth Client ID 설정</h3>
-      <p class="modal-desc">기본 내장된 Client ID 대신 다른 Google Cloud 프로젝트 ID를 사용할 경우 변경합니다.</p>
+      <h3>설정</h3>
+      <p class="modal-desc">앱 화면 테마 및 Google OAuth 연결 설정을 변경합니다.</p>
+
       <div class="form-group">
-        <label for="inputClientId">OAuth 2.0 Client ID</label>
-        <input type="text" id="inputClientId" />
+        <label>화면 테마 (다크 / 라이트 모드)</label>
+        <div class="theme-selector-group">
+          <button type="button" id="btnThemeDark" class="theme-option-btn">🌙 다크 모드</button>
+          <button type="button" id="btnThemeLight" class="theme-option-btn">☀️ 라이트 모드</button>
+        </div>
       </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="inputClientId">Google OAuth 2.0 Client ID</label>
+        <input type="text" id="inputClientId" />
+        <div class="form-hint">기본 내장된 Client ID 대신 다른 프로젝트 ID를 사용할 경우에만 수정하세요.</div>
+      </div>
+
       <div class="modal-footer">
         <button id="btnCloseClientModal">닫기</button>
         <button id="btnSaveClientModal" class="primary">저장</button>
@@ -1301,7 +1385,26 @@
   </div>
 
   <script>
-    const APP_VERSION = "V1.8.0";
+    const APP_VERSION = "V1.8.1";
+
+    // 저장된 테마(다크/라이트) 즉시 적용
+    let currentTheme = localStorage.getItem("gd_album_theme") || "dark";
+    function applyTheme(theme) {
+      currentTheme = theme === "light" ? "light" : "dark";
+      localStorage.setItem("gd_album_theme", currentTheme);
+      document.documentElement.classList.toggle("light-mode", currentTheme === "light");
+      const metaTheme = document.getElementById("metaThemeColor");
+      if (metaTheme) {
+        metaTheme.setAttribute("content", currentTheme === "light" ? "#ffffff" : "#0f172a");
+      }
+      const btnDark = document.getElementById("btnThemeDark");
+      const btnLight = document.getElementById("btnThemeLight");
+      if (btnDark && btnLight) {
+        btnDark.classList.toggle("active", currentTheme === "dark");
+        btnLight.classList.toggle("active", currentTheme === "light");
+      }
+    }
+    applyTheme(currentTheme);
 
     (async function ensureFreshVersion() {
       try {
@@ -1324,7 +1427,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.8.0").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.8.1").catch(() => {});
       });
     }
 
@@ -1391,6 +1494,8 @@
       btnConfirmFolderSelect: document.getElementById("btnConfirmFolderSelect"),
       btnCancelFolderSelect: document.getElementById("btnCancelFolderSelect"),
       clientModal: document.getElementById("clientModal"),
+      btnThemeDark: document.getElementById("btnThemeDark"),
+      btnThemeLight: document.getElementById("btnThemeLight"),
       inputClientId: document.getElementById("inputClientId"),
       btnCloseClientModal: document.getElementById("btnCloseClientModal"),
       btnSaveClientModal: document.getElementById("btnSaveClientModal"),
@@ -1425,12 +1530,6 @@
     }
 
     el.btnScrollTop.onclick = scrollToTopNow;
-    el.btnScrollTop.onkeydown = (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        scrollToTopNow();
-      }
-    };
 
     function pushHistoryGuard() {
       history.pushState({ driveAlbumGuard: true }, "", window.location.href);
@@ -2333,7 +2432,11 @@
     el.footerVersionLink.onclick = () => el.versionModal.classList.add("open");
     el.btnCloseVersionModal.onclick = () => el.versionModal.classList.remove("open");
 
+    el.btnThemeDark.onclick = () => applyTheme("dark");
+    el.btnThemeLight.onclick = () => applyTheme("light");
+
     el.btnClientSettings.onclick = () => {
+      applyTheme(currentTheme);
       el.inputClientId.value = clientId;
       el.clientModal.classList.add("open");
     };
