@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Drive Album" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Drive Album (V1.7.7)</title>
+  <title>Drive Album (V1.7.9)</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -55,8 +55,7 @@
     }
 
     header {
-      background-color: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(10px);
+      background-color: #0f172a;
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       position: sticky;
@@ -678,24 +677,26 @@
       margin-top: 2px;
     }
 
-    /* 모바일·PC 호환 반투명 소형 원형 위로가기 버튼 (backdrop-filter 제거로 모바일 합성 누락 방지) */
+    /* 진한 파란색 원형 위로가기 버튼 (모바일·PC 고대비 시인성 확보) */
     .scroll-top-btn {
       position: fixed;
       right: 16px;
       bottom: 20px;
-      width: 40px;
-      height: 40px;
-      padding: 0;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background-color: rgba(30, 41, 59, 0.82);
-      border: 1px solid rgba(147, 197, 253, 0.45);
-      color: #f8fafc;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
-      z-index: 999;
+      background-color: #1d4ed8;
+      border: 2px solid #93c5fd;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.65), 0 0 0 2px rgba(37, 99, 235, 0.45);
+      z-index: 9999;
       display: none;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      user-select: none;
     }
 
     .scroll-top-btn.visible {
@@ -703,12 +704,13 @@
     }
 
     .scroll-top-btn:hover {
-      background-color: rgba(59, 130, 246, 0.9);
-      color: #ffffff;
+      background-color: #2563eb;
+      border-color: #bfdbfe;
     }
 
     .scroll-top-btn:active {
-      transform: scale(0.92);
+      background-color: #1e40af;
+      transform: translate3d(0, 0, 0) scale(0.92);
     }
 
     /* Modal */
@@ -1082,7 +1084,7 @@
         <img src="./icon-192.png" class="brand-icon" alt="Drive Album" />
         <div class="brand-text-wrap">
           <span class="app-title">Drive Album</span>
-          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.7.7</span>
+          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.7.9</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1148,7 +1150,7 @@
       <div class="login-card">
         <img src="./icon-512.png" class="login-app-icon" alt="Drive Album" />
         <h1>Drive Album</h1>
-        <div class="login-version-tag">Version 1.7.7</div>
+        <div class="login-version-tag">Version 1.7.9</div>
         <p>구글 드라이브에 정리된 사진과 동영상을<br>촬영 날짜 기준 월별 타임라인으로 열람합니다.<br>아래 버튼을 누르면 Google 로그인 창이 열립니다.</p>
         <button id="btnMainLogin" class="primary btn-google-login">Google 계정으로 로그인</button>
         <div class="login-sub-action">
@@ -1188,15 +1190,15 @@
   </main>
 
   <footer>
-    Drive Album · <span id="footerVersionLink">V1.7.7 업데이트 내역</span>
+    Drive Album · <span id="footerVersionLink">V1.7.9 업데이트 내역</span>
   </footer>
 
-  <!-- 오른쪽 아래 맨 위로 이동 소형 반투명 원형 버튼 -->
-  <button type="button" id="btnScrollTop" class="scroll-top-btn" title="맨 위로 이동" aria-label="맨 위로 이동">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 진한 파란색 원형 맨 위로 이동 버튼 -->
+  <div id="btnScrollTop" class="scroll-top-btn" role="button" tabindex="0" title="맨 위로 이동" aria-label="맨 위로 이동">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
-  </button>
+  </div>
 
   <!-- 앱 종료 확인 모달 -->
   <div id="exitConfirmModal" class="modal-backdrop">
@@ -1245,20 +1247,19 @@
   <!-- 버전 정보 모달 -->
   <div id="versionModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Drive Album · V1.7.7</h3>
+      <h3>Drive Album · V1.7.9</h3>
       <p class="modal-desc">Google Drive 폴더 기반 사진·동영상 갤러리 WebAPK 앱입니다.</p>
       <div class="changelog-list">
         <div class="changelog-item">
-          <h4>V1.7.7 (현재 버전)</h4>
+          <h4>V1.7.9 (현재 버전)</h4>
           <ul>
-            <li><b>모바일 버튼 표시 안정화:</b> 모바일 WebAPK에서 고정 버튼 합성이 누락되지 않도록 <code>backdrop-filter</code> 제거 및 <code>z-index: 999</code> 적용</li>
-            <li>구버전 캐시 자동 정리 및 소형 반투명 원형(<code>40×40px</code>) 맨 위로 버튼 유지</li>
+            <li><b>진한 파란색 원형 위로가기 버튼 적용:</b> 반투명 대신 진한 파란색(<code>#1d4ed8</code>)과 밝은 하늘색 테두리(<code>#93c5fd</code>)를 적용해 모바일 화면에서도 선명하게 보이도록 개선</li>
           </ul>
         </div>
         <div class="changelog-item">
-          <h4>V1.7.1 ~ V1.7.6</h4>
+          <h4>V1.7.1 ~ V1.7.8</h4>
           <ul>
-            <li>뒤로가기 단계별 네비게이션, 앱 종료 확인창, 동영상 스트리밍 재생 및 실제 촬영일 기준 월별 그룹 묶음 지원</li>
+            <li>모바일 고정 레이어 합성 보강, 뒤로가기 단계별 네비게이션, 앱 종료 확인창, 동영상 재생 및 월별 그룹 묶음 지원</li>
           </ul>
         </div>
       </div>
@@ -1313,7 +1314,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "V1.7.7";
+    const APP_VERSION = "V1.7.9";
 
     (async function ensureFreshVersion() {
       try {
@@ -1336,7 +1337,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.7.7").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.7.9").catch(() => {});
       });
     }
 
@@ -1430,10 +1431,18 @@
       }
     }
 
-    el.btnScrollTop.onclick = () => {
+    function scrollToTopNow() {
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (document.documentElement) document.documentElement.scrollTo({ top: 0, behavior: "smooth" });
-      if (document.body) document.body.scrollTo({ top: 0, behavior: "smooth" });
+      if (document.documentElement) document.documentElement.scrollTop = 0;
+      if (document.body) document.body.scrollTop = 0;
+    }
+
+    el.btnScrollTop.onclick = scrollToTopNow;
+    el.btnScrollTop.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        scrollToTopNow();
+      }
     };
 
     function pushHistoryGuard() {
