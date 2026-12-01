@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Drive Album" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Drive Album (V1.8.2)</title>
+  <title>Drive Album (V1.8.3)</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -37,9 +37,6 @@
       --badge-bg: rgba(59, 130, 246, 0.16);
       --badge-text: #93c5fd;
       --badge-border: rgba(59, 130, 246, 0.35);
-      --scroll-btn-bg: rgba(30, 41, 59, 0.85);
-      --scroll-btn-border: rgba(147, 197, 253, 0.5);
-      --scroll-btn-text: #f8fafc;
     }
 
     html.light-mode {
@@ -58,9 +55,6 @@
       --badge-bg: rgba(37, 99, 235, 0.1);
       --badge-text: #1d4ed8;
       --badge-border: rgba(37, 99, 235, 0.3);
-      --scroll-btn-bg: rgba(255, 255, 255, 0.9);
-      --scroll-btn-border: rgba(37, 99, 235, 0.5);
-      --scroll-btn-text: #0f172a;
     }
 
     * {
@@ -343,7 +337,7 @@
       max-width: 1400px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 16px 84px;
+      padding: 20px 16px 60px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -734,41 +728,6 @@
       font-size: 0.7rem;
       color: #cbd5e1;
       margin-top: 2px;
-    }
-
-    /* 실제 모바일 visualViewport 기준 좌표를 사용하는 반투명 원형 위로가기 버튼 */
-    .scroll-top-btn {
-      position: fixed;
-      right: 16px;
-      bottom: 24px;
-      width: 42px;
-      height: 42px;
-      padding: 0;
-      border-radius: 50%;
-      background-color: var(--scroll-btn-bg);
-      border: 1.5px solid var(--scroll-btn-border);
-      color: var(--scroll-btn-text);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
-      z-index: 2147483647;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .scroll-top-btn.visible {
-      display: flex;
-    }
-
-    .scroll-top-btn:hover {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .scroll-top-btn:active {
-      background-color: var(--accent-hover);
-      color: #ffffff;
     }
 
     /* 테마 전환 토글 버튼 그룹 */
@@ -1173,20 +1132,19 @@
         <img src="./icon-192.png" class="brand-icon" alt="Drive Album" />
         <div class="brand-text-wrap">
           <span class="app-title">Drive Album</span>
-          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.8.2</span>
+          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.8.3</span>
         </div>
       </div>
       <div class="header-actions">
+        <button id="btnScrollTop" class="icon-btn hidden" title="맨 위로 이동" aria-label="맨 위로 이동">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
         <button id="btnChangeFolder" class="icon-btn hidden" title="폴더 변경" aria-label="폴더 변경">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-          </svg>
-        </button>
-        <button id="btnRefresh" class="icon-btn hidden" title="새로고침" aria-label="새로고침">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
           </svg>
         </button>
         <button id="btnClientSettings" class="icon-btn" title="설정" aria-label="설정">
@@ -1239,7 +1197,7 @@
       <div class="login-card">
         <img src="./icon-512.png" class="login-app-icon" alt="Drive Album" />
         <h1>Drive Album</h1>
-        <div class="login-version-tag">Version 1.8.2</div>
+        <div class="login-version-tag">Version 1.8.3</div>
         <p>구글 드라이브에 정리된 사진과 동영상을<br>촬영 날짜 기준 월별 타임라인으로 열람합니다.<br>아래 버튼을 누르면 Google 로그인 창이 열립니다.</p>
         <button id="btnMainLogin" class="primary btn-google-login">Google 계정으로 로그인</button>
         <div class="login-sub-action">
@@ -1279,15 +1237,8 @@
   </main>
 
   <footer>
-    Drive Album · <span id="footerVersionLink">V1.8.2 업데이트 내역</span>
+    Drive Album · <span id="footerVersionLink">V1.8.3 업데이트 내역</span>
   </footer>
-
-  <!-- 실제 모바일 visualViewport 기준 좌표를 계산하여 항상 화면 우측 하단 안에 배치되는 위로가기 버튼 -->
-  <button type="button" id="btnScrollTop" class="scroll-top-btn" title="맨 위로 이동" aria-label="맨 위로 이동">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-  </button>
 
   <!-- 앱 종료 확인 모달 -->
   <div id="exitConfirmModal" class="modal-backdrop">
@@ -1336,20 +1287,20 @@
   <!-- 버전 정보 모달 -->
   <div id="versionModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Drive Album · V1.8.2</h3>
+      <h3>Drive Album · V1.8.3</h3>
       <p class="modal-desc">Google Drive 폴더 기반 사진·동영상 갤러리 WebAPK 앱입니다.</p>
       <div class="changelog-list">
         <div class="changelog-item">
-          <h4>V1.8.2 (현재 버전)</h4>
+          <h4>V1.8.3 (현재 버전)</h4>
           <ul>
-            <li><b>모바일 실기기 뷰포트 좌표 고정:</b> 모바일 브라우저의 <code>visualViewport</code> 실제 폭과 높이를 기준으로 버튼 좌표를 계산해 화면 오른쪽 바깥으로 밀리지 않도록 수정</li>
-            <li>2열 모바일 사진 그리드 폭 제한(<code>minmax(0, 1fr)</code>) 및 가로 오버플로 차단</li>
+            <li><b>상단 헤더 버튼 구성 변경:</b> 기존 새로고침 버튼을 제거하고, 폴더 변경 아이콘 왼쪽에 <b>맨 위로 이동(↑)</b> 아이콘 버튼을 배치해 모바일·PC 어디서든 즉시 상단 이동 가능</li>
           </ul>
         </div>
         <div class="changelog-item">
-          <h4>V1.8.1</h4>
+          <h4>V1.8.1 ~ V1.8.2</h4>
           <ul>
             <li>상단 설정(<code>⚙</code>) 메뉴에 다크 모드 / 라이트 모드 전환 기능 추가</li>
+            <li>뒤로가기 단계별 네비게이션, 앱 종료 확인창, 동영상 스트리밍 재생 및 월별 그룹 묶음 지원</li>
           </ul>
         </div>
       </div>
@@ -1415,7 +1366,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "V1.8.2";
+    const APP_VERSION = "V1.8.3";
 
     let currentTheme = localStorage.getItem("gd_album_theme") || "dark";
     function applyTheme(theme) {
@@ -1456,7 +1407,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.8.2").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.8.3").catch(() => {});
       });
     }
 
@@ -1505,7 +1456,6 @@
       btnScrollTop: document.getElementById("btnScrollTop"),
       btnMainLogin: document.getElementById("btnMainLogin"),
       btnLogout: document.getElementById("btnLogout"),
-      btnRefresh: document.getElementById("btnRefresh"),
       btnChangeFolder: document.getElementById("btnChangeFolder"),
       btnClientSettings: document.getElementById("btnClientSettings"),
       versionBadge: document.getElementById("versionBadge"),
@@ -1541,48 +1491,6 @@
       lbNext: document.getElementById("lbNext"),
       lbClose: document.getElementById("lbClose")
     };
-
-    // 실제 기기의 visualViewport 기준으로 버튼 좌표를 계산해 어떤 모바일 기기에서도 화면 안쪽 우측 하단에 배치
-    function positionScrollTopButton() {
-      const btn = el.btnScrollTop;
-      if (!btn || !btn.classList.contains("visible")) return;
-
-      const vv = window.visualViewport;
-      const vw = vv ? vv.width : (document.documentElement.clientWidth || window.innerWidth);
-      const vh = vv ? vv.height : (document.documentElement.clientHeight || window.innerHeight);
-      const offsetLeft = vv ? vv.offsetLeft : 0;
-      const offsetTop = vv ? vv.offsetTop : 0;
-
-      const btnSize = 42;
-      const marginRight = 16;
-      const marginBottom = 24;
-
-      const leftPx = Math.max(8, Math.round(offsetLeft + vw - btnSize - marginRight));
-      const topPx = Math.max(60, Math.round(offsetTop + vh - btnSize - marginBottom));
-
-      btn.style.right = "auto";
-      btn.style.bottom = "auto";
-      btn.style.left = leftPx + "px";
-      btn.style.top = topPx + "px";
-    }
-
-    function updateScrollTopButton() {
-      const isGalleryVisible = !el.galleryView.classList.contains("hidden");
-      const isLightboxOpen = el.lightbox.classList.contains("open");
-      if (isGalleryVisible && !isLightboxOpen) {
-        el.btnScrollTop.classList.add("visible");
-        positionScrollTopButton();
-      } else {
-        el.btnScrollTop.classList.remove("visible");
-      }
-    }
-
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", positionScrollTopButton, { passive: true });
-      window.visualViewport.addEventListener("scroll", positionScrollTopButton, { passive: true });
-    }
-    window.addEventListener("resize", positionScrollTopButton, { passive: true });
-    window.addEventListener("scroll", positionScrollTopButton, { passive: true });
 
     function scrollToTopNow() {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1834,20 +1742,20 @@
       localStorage.removeItem("gd_album_logged_in");
 
       el.btnLogout.classList.add("hidden");
-      el.btnRefresh.classList.add("hidden");
+      el.btnScrollTop.classList.add("hidden");
       el.btnChangeFolder.classList.add("hidden");
       el.toolbar.classList.add("hidden");
       el.galleryView.classList.add("hidden");
       el.loadingView.classList.add("hidden");
       el.folderSelectModal.classList.remove("open");
       el.loginView.classList.remove("hidden");
-      updateScrollTopButton();
     }
 
     function onLoginSuccess() {
       el.loginView.classList.add("hidden");
       el.loadingView.classList.add("hidden");
       el.btnLogout.classList.remove("hidden");
+      el.btnScrollTop.classList.remove("hidden");
       el.btnChangeFolder.classList.remove("hidden");
       openFolderSelectorModal(false);
     }
@@ -1856,6 +1764,7 @@
       el.loginView.classList.add("hidden");
       el.loadingView.classList.add("hidden");
       el.btnLogout.classList.remove("hidden");
+      el.btnScrollTop.classList.remove("hidden");
       el.btnChangeFolder.classList.remove("hidden");
       if (savedRootFolderId) {
         el.inputTargetFolder.value = savedRootFolderId === "root" ? "" : savedRootFolderId;
@@ -2024,7 +1933,7 @@
 
       el.folderSelectModal.classList.remove("open");
       el.toolbar.classList.remove("hidden");
-      el.btnRefresh.classList.remove("hidden");
+      el.btnScrollTop.classList.remove("hidden");
 
       let rootName = "내 드라이브";
       if (targetId !== "root") {
@@ -2045,7 +1954,6 @@
       el.galleryView.classList.add("hidden");
       el.loadingView.classList.remove("hidden");
       el.loadingText.textContent = "구글 드라이브 폴더와 사진·동영상을 불러오는 중...";
-      updateScrollTopButton();
       renderBreadcrumb();
 
       try {
@@ -2091,7 +1999,6 @@
       } finally {
         el.loadingView.classList.add("hidden");
         el.galleryView.classList.remove("hidden");
-        updateScrollTopButton();
       }
     }
 
@@ -2356,14 +2263,12 @@
       currentMediaIndex = index;
       updateLightbox();
       el.lightbox.classList.add("open");
-      updateScrollTopButton();
     }
 
     function closeLightbox() {
       el.lightbox.classList.remove("open");
       el.lbImage.src = "";
       releaseActiveVideo();
-      updateScrollTopButton();
     }
 
     async function loadVideoStream(item) {
@@ -2476,10 +2381,6 @@
 
     el.btnMainLogin.onclick = handleLogin;
     el.btnLogout.onclick = handleLogout;
-    el.btnRefresh.onclick = () => {
-      const current = folderStack[folderStack.length - 1];
-      if (current) loadFolder(current.id);
-    };
     el.btnChangeFolder.onclick = () => openFolderSelectorModal(true);
     el.btnSelectCurrentModalDir.onclick = () => {
       const currentDirObj = modalBrowseStack[modalBrowseStack.length - 1];
