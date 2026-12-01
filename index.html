@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Drive Album" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Drive Album (V1.8.1)</title>
+  <title>Drive Album (V1.8.2)</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -37,8 +37,8 @@
       --badge-bg: rgba(59, 130, 246, 0.16);
       --badge-text: #93c5fd;
       --badge-border: rgba(59, 130, 246, 0.35);
-      --scroll-btn-bg: rgba(30, 41, 59, 0.82);
-      --scroll-btn-border: rgba(147, 197, 253, 0.45);
+      --scroll-btn-bg: rgba(30, 41, 59, 0.85);
+      --scroll-btn-border: rgba(147, 197, 253, 0.5);
       --scroll-btn-text: #f8fafc;
     }
 
@@ -58,8 +58,8 @@
       --badge-bg: rgba(37, 99, 235, 0.1);
       --badge-text: #1d4ed8;
       --badge-border: rgba(37, 99, 235, 0.3);
-      --scroll-btn-bg: rgba(255, 255, 255, 0.88);
-      --scroll-btn-border: rgba(37, 99, 235, 0.45);
+      --scroll-btn-bg: rgba(255, 255, 255, 0.9);
+      --scroll-btn-border: rgba(37, 99, 235, 0.5);
       --scroll-btn-text: #0f172a;
     }
 
@@ -72,6 +72,8 @@
 
     html {
       min-height: 100%;
+      width: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -79,6 +81,9 @@
       background-color: var(--bg-primary);
       color: var(--text-primary);
       min-height: 100vh;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
       display: flex;
       flex-direction: column;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -91,6 +96,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      width: 100%;
     }
 
     .header-top {
@@ -227,6 +233,7 @@
       font-size: 0.9rem;
       flex: 1;
       min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .crumb-item {
@@ -235,6 +242,9 @@
       padding: 4px 8px;
       border-radius: 6px;
       transition: background 0.15s;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .crumb-item:hover {
@@ -337,6 +347,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .login-wrapper {
@@ -453,9 +464,15 @@
 
     .folder-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 12px;
       margin-bottom: 32px;
+    }
+
+    @media (min-width: 640px) {
+      .folder-grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      }
     }
 
     .folder-card {
@@ -467,6 +484,7 @@
       align-items: center;
       gap: 12px;
       cursor: pointer;
+      min-width: 0;
       transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
     }
 
@@ -483,6 +501,7 @@
 
     .folder-info {
       overflow: hidden;
+      min-width: 0;
     }
 
     .folder-name {
@@ -504,6 +523,7 @@
       align-items: center;
       gap: 6px;
       overflow-x: auto;
+      max-width: 100%;
       padding-bottom: 8px;
       margin-bottom: 18px;
       scrollbar-width: thin;
@@ -518,6 +538,7 @@
       font-size: 0.8rem;
       font-weight: 500;
       white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -531,6 +552,7 @@
     .month-group {
       margin-bottom: 30px;
       scroll-margin-top: 76px;
+      min-width: 0;
     }
 
     .month-header {
@@ -585,11 +607,18 @@
 
     .photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 600px) {
+      .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 900px) {
       .photo-grid {
         grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
         gap: 14px;
@@ -604,6 +633,7 @@
       overflow: hidden;
       cursor: pointer;
       border: 1px solid var(--border);
+      min-width: 0;
     }
 
     .photo-card img {
@@ -706,20 +736,20 @@
       margin-top: 2px;
     }
 
-    /* 이전 버전(V1.7.7) 반투명 소형 원형 위로가기 버튼 (모바일 고정 레이어 호환을 위해 transform 제거) */
+    /* 실제 모바일 visualViewport 기준 좌표를 사용하는 반투명 원형 위로가기 버튼 */
     .scroll-top-btn {
       position: fixed;
       right: 16px;
-      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-      width: 40px;
-      height: 40px;
+      bottom: 24px;
+      width: 42px;
+      height: 42px;
       padding: 0;
       border-radius: 50%;
       background-color: var(--scroll-btn-bg);
-      border: 1px solid var(--scroll-btn-border);
+      border: 1.5px solid var(--scroll-btn-border);
       color: var(--scroll-btn-text);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-      z-index: 9999;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+      z-index: 2147483647;
       display: none;
       align-items: center;
       justify-content: center;
@@ -1143,7 +1173,7 @@
         <img src="./icon-192.png" class="brand-icon" alt="Drive Album" />
         <div class="brand-text-wrap">
           <span class="app-title">Drive Album</span>
-          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.8.1</span>
+          <span id="versionBadge" class="version-badge" title="버전 정보 및 업데이트 내역 보기">V1.8.2</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1209,7 +1239,7 @@
       <div class="login-card">
         <img src="./icon-512.png" class="login-app-icon" alt="Drive Album" />
         <h1>Drive Album</h1>
-        <div class="login-version-tag">Version 1.8.1</div>
+        <div class="login-version-tag">Version 1.8.2</div>
         <p>구글 드라이브에 정리된 사진과 동영상을<br>촬영 날짜 기준 월별 타임라인으로 열람합니다.<br>아래 버튼을 누르면 Google 로그인 창이 열립니다.</p>
         <button id="btnMainLogin" class="primary btn-google-login">Google 계정으로 로그인</button>
         <div class="login-sub-action">
@@ -1249,12 +1279,12 @@
   </main>
 
   <footer>
-    Drive Album · <span id="footerVersionLink">V1.8.1 업데이트 내역</span>
+    Drive Album · <span id="footerVersionLink">V1.8.2 업데이트 내역</span>
   </footer>
 
-  <!-- 이전 버전(V1.7.7) 반투명 소형 원형 위로가기 버튼 (transform 제거로 모바일 표시 안정화) -->
+  <!-- 실제 모바일 visualViewport 기준 좌표를 계산하여 항상 화면 우측 하단 안에 배치되는 위로가기 버튼 -->
   <button type="button" id="btnScrollTop" class="scroll-top-btn" title="맨 위로 이동" aria-label="맨 위로 이동">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
@@ -1306,20 +1336,20 @@
   <!-- 버전 정보 모달 -->
   <div id="versionModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Drive Album · V1.8.1</h3>
+      <h3>Drive Album · V1.8.2</h3>
       <p class="modal-desc">Google Drive 폴더 기반 사진·동영상 갤러리 WebAPK 앱입니다.</p>
       <div class="changelog-list">
         <div class="changelog-item">
-          <h4>V1.8.1 (현재 버전)</h4>
+          <h4>V1.8.2 (현재 버전)</h4>
           <ul>
-            <li><b>라이트/다크 모드 전환 기능 추가:</b> 상단 설정(<code>⚙</code>) 메뉴에서 화면 테마(다크 모드 / 라이트 모드) 변경 및 저장 지원</li>
-            <li><b>모바일 위로가기 버튼 수정:</b> 모바일 브라우저에서 고정 버튼이 가려지던 <code>transform</code> 속성을 제거하고 이전 버전의 반투명 소형 원형 버튼으로 복원</li>
+            <li><b>모바일 실기기 뷰포트 좌표 고정:</b> 모바일 브라우저의 <code>visualViewport</code> 실제 폭과 높이를 기준으로 버튼 좌표를 계산해 화면 오른쪽 바깥으로 밀리지 않도록 수정</li>
+            <li>2열 모바일 사진 그리드 폭 제한(<code>minmax(0, 1fr)</code>) 및 가로 오버플로 차단</li>
           </ul>
         </div>
         <div class="changelog-item">
-          <h4>V1.7.1 ~ V1.8.0</h4>
+          <h4>V1.8.1</h4>
           <ul>
-            <li>뒤로가기 단계별 네비게이션, 앱 종료 확인창, 동영상 스트리밍 재생 및 월별 그룹 묶음 지원</li>
+            <li>상단 설정(<code>⚙</code>) 메뉴에 다크 모드 / 라이트 모드 전환 기능 추가</li>
           </ul>
         </div>
       </div>
@@ -1385,9 +1415,8 @@
   </div>
 
   <script>
-    const APP_VERSION = "V1.8.1";
+    const APP_VERSION = "V1.8.2";
 
-    // 저장된 테마(다크/라이트) 즉시 적용
     let currentTheme = localStorage.getItem("gd_album_theme") || "dark";
     function applyTheme(theme) {
       currentTheme = theme === "light" ? "light" : "dark";
@@ -1427,7 +1456,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=1.8.1").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=1.8.2").catch(() => {});
       });
     }
 
@@ -1513,15 +1542,47 @@
       lbClose: document.getElementById("lbClose")
     };
 
+    // 실제 기기의 visualViewport 기준으로 버튼 좌표를 계산해 어떤 모바일 기기에서도 화면 안쪽 우측 하단에 배치
+    function positionScrollTopButton() {
+      const btn = el.btnScrollTop;
+      if (!btn || !btn.classList.contains("visible")) return;
+
+      const vv = window.visualViewport;
+      const vw = vv ? vv.width : (document.documentElement.clientWidth || window.innerWidth);
+      const vh = vv ? vv.height : (document.documentElement.clientHeight || window.innerHeight);
+      const offsetLeft = vv ? vv.offsetLeft : 0;
+      const offsetTop = vv ? vv.offsetTop : 0;
+
+      const btnSize = 42;
+      const marginRight = 16;
+      const marginBottom = 24;
+
+      const leftPx = Math.max(8, Math.round(offsetLeft + vw - btnSize - marginRight));
+      const topPx = Math.max(60, Math.round(offsetTop + vh - btnSize - marginBottom));
+
+      btn.style.right = "auto";
+      btn.style.bottom = "auto";
+      btn.style.left = leftPx + "px";
+      btn.style.top = topPx + "px";
+    }
+
     function updateScrollTopButton() {
       const isGalleryVisible = !el.galleryView.classList.contains("hidden");
       const isLightboxOpen = el.lightbox.classList.contains("open");
       if (isGalleryVisible && !isLightboxOpen) {
         el.btnScrollTop.classList.add("visible");
+        positionScrollTopButton();
       } else {
         el.btnScrollTop.classList.remove("visible");
       }
     }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", positionScrollTopButton, { passive: true });
+      window.visualViewport.addEventListener("scroll", positionScrollTopButton, { passive: true });
+    }
+    window.addEventListener("resize", positionScrollTopButton, { passive: true });
+    window.addEventListener("scroll", positionScrollTopButton, { passive: true });
 
     function scrollToTopNow() {
       window.scrollTo({ top: 0, behavior: "smooth" });
